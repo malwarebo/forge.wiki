@@ -737,7 +737,7 @@ Forge maintains a persistent, semantic index of your project so the agent finds 
 
 ### How it works
 
-A Rust-based indexing engine runs in the background:
+A Rust-based indexing engine runs in the background (not implemented yet, indexer works in TS):
 1. Parses every file for symbols (functions, classes, types), imports, and exports
 2. Splits code into logical chunks (function bodies, class methods, top-level blocks)
 3. Generates embeddings using a local model (all-MiniLM-L6-v2, runs on CPU, no API calls)
