@@ -1,4 +1,4 @@
-# Forge Wiki
+# Nyrve Wiki
 
 ## Table of Contents
 
@@ -38,19 +38,19 @@
 ### Install
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/forge.git
-cd forge
+git clone https://github.com/malwarebo/nyrve.git
+cd nyrve
 yarn
 yarn watch
 ./scripts/code.sh
 ```
 
-On first launch, Forge asks for your Anthropic API key. Paste it in the welcome screen. The key is stored in your OS keychain and never written to disk.
+On first launch, Nyrve asks for your Anthropic API key. Paste it in the welcome screen. The key is stored in your OS keychain and never written to disk.
 
 ### First steps
 
 1. Open a project folder
-2. Forge automatically scans your codebase and builds a Project DNA (takes under 2 minutes)
+2. Nyrve automatically scans your codebase and builds a Project DNA (takes under 2 minutes)
 3. Open the Agent Panel (`Cmd+Shift+A`)
 4. Ask the agent something about your code or give it a task
 
@@ -58,13 +58,13 @@ On first launch, Forge asks for your Anthropic API key. Paste it in the welcome 
 
 ## Authentication
 
-Forge uses a bring-your-own-key model. All API calls go directly from your machine to `api.anthropic.com`. There is no Forge backend.
+Nyrve uses a bring-your-own-key model. All API calls go directly from your machine to `api.anthropic.com`. There is no nyrve backend.
 
 ### Setup
 
-- Paste your key on the welcome screen, or go to Forge Settings > Account
+- Paste your key on the welcome screen, or go to nyrve Settings > Account
 - Key format: starts with `sk-ant-`, at least 40 characters
-- Forge validates your key with a lightweight API call before accepting it
+- nyrve validates your key with a lightweight API call before accepting it
 
 ### Key storage
 
@@ -82,17 +82,17 @@ The status bar at the bottom of the Agent Panel shows:
 - Amber dot: no API key configured
 - Red dot: key invalid or API unreachable
 
-Forge checks connection health every 5 minutes. If the connection drops, queued tasks pause automatically and resume when it recovers.
+nyrve checks connection health every 5 minutes. If the connection drops, queued tasks pause automatically and resume when it recovers.
 
 ### No-key mode
 
-Without an API key, Forge works as a normal code editor. All AI features are inactive. The editor, terminal, extensions, and git work as usual.
+Without an API key, nyrve works as a normal code editor. All AI features are inactive. The editor, terminal, extensions, and git work as usual.
 
 ---
 
 ## Agent Panel
 
-The Agent Panel is Forge's primary interface. Open it with `Cmd+Shift+A`.
+The Agent Panel is nyrve's primary interface. Open it with `Cmd+Shift+A`.
 
 ### Header controls
 
@@ -135,7 +135,7 @@ The confirmation level controls how much the agent can do without asking:
 - **Balanced** (default): auto-accepts reads and writes, confirms destructive actions
 - **Autonomous**: auto-accepts everything except file deletes and git pushes
 
-Set this in Forge Settings > Agent.
+Set this in nyrve Settings > Agent.
 
 ---
 
@@ -146,7 +146,7 @@ Ghost text appears as you type. Press Tab to accept.
 ### How it works
 
 1. You type code
-2. After 150ms of inactivity, Forge sends context to Claude Haiku
+2. After 150ms of inactivity, nyrve sends context to Claude Haiku
 3. The completion appears as semi-transparent text at your cursor
 4. Press Tab to accept, Escape to dismiss, or keep typing
 
@@ -187,7 +187,7 @@ Completions longer than 3 lines show the first 3 lines with a "+N more lines" in
 
 ### Configuration
 
-Forge Settings > Agent > Completions:
+nyrve Settings > Agent > Completions:
 - Trigger delay (50ms-500ms)
 - Max completion length (1-30 lines)
 - Enable/disable per language
@@ -235,11 +235,11 @@ During execution:
 
 ### Plan persistence
 
-Plans are saved to `.forge/plans/` and persist across editor restarts. If you close the editor during execution, the plan resumes in a paused state when you reopen.
+Plans are saved to `.nyrve/plans/` and persist across editor restarts. If you close the editor during execution, the plan resumes in a paused state when you reopen.
 
 ### Configuration
 
-Forge Settings > Agent > Plan Mode:
+nyrve Settings > Agent > Plan Mode:
 - Auto-suggest for complex tasks (default: on, threshold: 5+ files)
 - Auto-proceed between steps vs. pause after each (default: pause)
 - Always include test-writing step (default: on)
@@ -265,7 +265,7 @@ The verification engine runs four checks in sequence:
 
 ### Framework detection
 
-Forge auto-detects your test runner and type checker from config files and dependencies. If detection fails or your setup is non-standard, override the commands in Forge Settings > Agent > Verification.
+nyrve auto-detects your test runner and type checker from config files and dependencies. If detection fails or your setup is non-standard, override the commands in nyrve Settings > Agent > Verification.
 
 ### Verification report
 
@@ -287,17 +287,17 @@ Each row is expandable for full details (error messages, test output, line-by-li
 When the agent creates commits, a verification summary is appended:
 
 ```
-Forge-Verified: pass
-Forge-Confidence: 94%
-Forge-Tests: 47 passed, 0 failed
-Forge-Coverage: 91% of changed lines
+nyrve-Verified: pass
+nyrve-Confidence: 94%
+nyrve-Tests: 47 passed, 0 failed
+nyrve-Coverage: 91% of changed lines
 ```
 
-Disable this in Forge Settings > Agent > Verification > "Add verification footer to commits".
+Disable this in nyrve Settings > Agent > Verification > "Add verification footer to commits".
 
 ### Configuration
 
-Forge Settings > Agent > Verification:
+nyrve Settings > Agent > Verification:
 - Toggle each check independently
 - Coverage threshold (0-100%, default: 70%)
 - Max self-heal attempts (1-5, default: 3)
@@ -335,7 +335,7 @@ If after 3 attempts there are still failures, the verification report shows stat
 
 ## Project DNA
 
-Forge automatically builds a structured understanding of your codebase called Project DNA.
+nyrve automatically builds a structured understanding of your codebase called Project DNA.
 
 ### What it captures
 
@@ -371,7 +371,7 @@ A compressed summary (~1-2K tokens) is included in every agent request. This is 
 
 ### Storage
 
-Stored at `.forge/project-dna.json`. Local only. Not committed to the repo.
+Stored at `.nyrve/project-dna.json`. Local only. Not committed to the repo.
 
 ### View DNA
 
@@ -385,11 +385,11 @@ The Decision Journal captures architectural decisions and their rationale from y
 
 ### How decisions are captured
 
-**From conversations**: After each agent conversation ends (or is idle for 5+ minutes), Forge sends the conversation to Claude Haiku with an extraction prompt. If architectural decisions were discussed, they're stored with title, description, rationale, alternatives considered, and affected files.
+**From conversations**: After each agent conversation ends (or is idle for 5+ minutes), nyrve sends the conversation to Claude Haiku with an extraction prompt. If architectural decisions were discussed, they're stored with title, description, rationale, alternatives considered, and affected files.
 
-**From commits**: On git commit, Forge checks if the commit message is substantial (50+ characters, 3+ files changed, or contains keywords like "switch to", "migrate", "replace"). If so, it extracts decisions from the commit message and diff.
+**From commits**: On git commit, nyrve checks if the commit message is substantial (50+ characters, 3+ files changed, or contains keywords like "switch to", "migrate", "replace"). If so, it extracts decisions from the commit message and diff.
 
-**Manually**: Tell the agent "Remember that we decided to use BullMQ for background jobs because Redis pub/sub lost jobs on crash." Or use the command palette: `Forge: Add Decision to Journal`.
+**Manually**: Tell the agent "Remember that we decided to use BullMQ for background jobs because Redis pub/sub lost jobs on crash." Or use the command palette: `nyrve: Add Decision to Journal`.
 
 ### Decision format
 
@@ -412,7 +412,7 @@ Memory Browser > Decisions tab shows all entries sorted by date. You can search,
 
 ### Storage
 
-SQLite table in `.forge/memory.db`. Entries have embeddings for semantic search, stored in the same vector store as the codebase index.
+SQLite table in `.nyrve/memory.db`. Entries have embeddings for semantic search, stored in the same vector store as the codebase index.
 
 ---
 
@@ -422,7 +422,7 @@ Team Knowledge is a shared, human-reviewed knowledge base committed to your repo
 
 ### File
 
-`.forge/team-knowledge.md` in your workspace root. This is the one Forge file meant to be committed.
+`.nyrve/team-knowledge.md` in your workspace root. This is the one nyrve file meant to be committed.
 
 ### Format
 
@@ -453,7 +453,7 @@ A plain markdown file with sections:
 
 ### Agent suggestions
 
-When Forge detects knowledge worth sharing (a high-confidence decision, a non-obvious gotcha, a new pattern), it suggests additions. Suggestions appear in the Agent Panel and in the Memory Browser > Team Knowledge tab with Approve/Reject buttons.
+When nyrve detects knowledge worth sharing (a high-confidence decision, a non-obvious gotcha, a new pattern), it suggests additions. Suggestions appear in the Agent Panel and in the Memory Browser > Team Knowledge tab with Approve/Reject buttons.
 
 Approved suggestions are appended to the markdown file. You commit and push as part of your normal git workflow.
 
@@ -493,7 +493,7 @@ Team Knowledge is the highest priority memory layer. Its contents always appear 
 
 ### Custom mentions
 
-Define custom mentions in `.forge/mentions.json`:
+Define custom mentions in `.nyrve/mentions.json`:
 
 ```json
 {
@@ -522,7 +522,7 @@ If total context exceeds the budget (default: 30K tokens), mentions are prioriti
 3. Index-retrieved context
 4. Ambient context (git status, diagnostics)
 
-Lower-priority content is trimmed first. Configure the budget in Forge Settings > Advanced.
+Lower-priority content is trimmed first. Configure the budget in nyrve Settings > Advanced.
 
 ---
 
@@ -550,11 +550,11 @@ The verification report appears at the top of the diff panel showing type check,
 
 ### Undo
 
-All accepted changes are added to the editor's undo stack. `Cmd+Z` undoes agent changes per file. "Undo last Forge change" in the command palette undoes an entire changeset.
+All accepted changes are added to the editor's undo stack. `Cmd+Z` undoes agent changes per file. "Undo last nyrve change" in the command palette undoes an entire changeset.
 
 ### Change decorations
 
-Lines modified by the agent are highlighted briefly (30 seconds) after acceptance with a subtle background tint. A small Forge icon appears in the gutter. Both are toggleable in settings.
+Lines modified by the agent are highlighted briefly (30 seconds) after acceptance with a subtle background tint. A small nyrve icon appears in the gutter. Both are toggleable in settings.
 
 ### Keyboard
 
@@ -616,7 +616,7 @@ A suggestions tray at the bottom shows all active suggestions, sortable and filt
 
 ### Token budget
 
-Background analysis uses Haiku by default with a separate daily budget (default: 500K tokens). Configure in Forge Settings > Features > Background Agent.
+Background analysis uses Haiku by default with a separate daily budget (default: 500K tokens). Configure in nyrve Settings > Features > Background Agent.
 
 ---
 
@@ -630,7 +630,7 @@ Paste or attach images to the Agent Panel and the agent understands them.
 - **Drag and drop**: drag image files into the Agent Panel
 - **File picker**: click the paperclip button in the input bar
 - **Screenshot capture**: click the camera button, select a screen region
-- **Editor screenshot**: right-click in editor > "Screenshot to Forge Agent"
+- **Editor screenshot**: right-click in editor > "Screenshot to nyrve Agent"
 
 ### Supported formats
 
@@ -661,7 +661,7 @@ Queue multiple tasks for the agent and let it work through them.
 ### Creating tasks
 
 - From the Agent Panel: any request becomes a task
-- Command palette: `Forge: Create Task`
+- Command palette: `nyrve: Create Task`
 - GitHub issues: "Implement issue #42" from the issue browser
 - Inline: right-click code > "Create task: Refactor this"
 
@@ -686,7 +686,7 @@ Shows all tasks with status, elapsed time, token usage, and verification results
 
 ### Persistence
 
-Tasks persist across editor restarts. Stored in `.forge/tasks.db`.
+Tasks persist across editor restarts. Stored in `.nyrve/tasks.db`.
 
 ---
 
@@ -694,46 +694,46 @@ Tasks persist across editor restarts. Stored in `.forge/tasks.db`.
 
 ### Authentication
 
-Connect your GitHub account via OAuth in Forge Settings > Account. Supports GitHub Enterprise.
+Connect your GitHub account via OAuth in nyrve Settings > Account. Supports GitHub Enterprise.
 
 ### PR creation
 
 After the agent completes changes:
 1. Agent suggests creating a PR
-2. Forge auto-generates: title, description (summary of changes, testing notes, related issues), branch name, suggested reviewers (from CODEOWNERS)
+2. nyrve auto-generates: title, description (summary of changes, testing notes, related issues), branch name, suggested reviewers (from CODEOWNERS)
 3. You review and edit
 4. One click: creates branch, commits, pushes, opens PR
 
-PR descriptions are customizable via `.forge/pr-template.md`.
+PR descriptions are customizable via `.nyrve/pr-template.md`.
 
 ### Issue integration
 
 - Browse assigned and open issues in the issue browser panel
-- Select an issue > "Implement with Forge Agent": the agent reads the issue, proposes a plan, implements it
+- Select an issue > "Implement with nyrve Agent": the agent reads the issue, proposes a plan, implements it
 - Issue numbers mentioned in conversation (`#42`) are auto-linked with full context
 
 ### Review comment handling
 
-Forge monitors PRs created in the current session for new review comments. Select a comment > "Respond with Forge Agent": the agent reads the feedback, modifies the code, and drafts a reply.
+nyrve monitors PRs created in the current session for new review comments. Select a comment > "Respond with nyrve Agent": the agent reads the feedback, modifies the code, and drafts a reply.
 
 ### CI monitoring
 
-After pushing, the status bar shows GitHub Actions status. On CI failure, Forge fetches the logs and offers to investigate and fix.
+After pushing, the status bar shows GitHub Actions status. On CI failure, nyrve fetches the logs and offers to investigate and fix.
 
 ### Git commands
 
 Available from the command palette:
-- `Forge: Create PR from Current Changes`
-- `Forge: Generate Commit Message` (from staged diff)
-- `Forge: Summarize PR #...`
-- `Forge: Review PR #...`
-- `Forge: Resolve Merge Conflicts`
+- `nyrve: Create PR from Current Changes`
+- `nyrve: Generate Commit Message` (from staged diff)
+- `nyrve: Summarize PR #...`
+- `nyrve: Review PR #...`
+- `nyrve: Resolve Merge Conflicts`
 
 ---
 
 ## Codebase Indexing
 
-Forge maintains a persistent, semantic index of your project so the agent finds relevant code instantly.
+nyrve maintains a persistent, semantic index of your project so the agent finds relevant code instantly.
 
 ### How it works
 
@@ -741,7 +741,7 @@ A Rust-based indexing engine runs in the background (not implemented yet, indexe
 1. Parses every file for symbols (functions, classes, types), imports, and exports
 2. Splits code into logical chunks (function bodies, class methods, top-level blocks)
 3. Generates embeddings using a local model (all-MiniLM-L6-v2, runs on CPU, no API calls)
-4. Stores everything in a local vector database (HNSW algorithm) at `.forge/index.db`
+4. Stores everything in a local vector database (HNSW algorithm) at `.nyrve/index.db`
 
 ### Performance
 
@@ -755,9 +755,9 @@ A Rust-based indexing engine runs in the background (not implemented yet, indexe
 
 The index updates on file save, file creation, file deletion, and branch switch. Only changed files are re-indexed.
 
-### .forgeignore
+### .nyrveignore
 
-The indexer respects `.gitignore` by default. Add a `.forgeignore` file for additional exclusions:
+The indexer respects `.gitignore` by default. Add a `.nyrveignore` file for additional exclusions:
 
 ```
 # Skip generated files
@@ -774,12 +774,12 @@ Default ignores: node_modules, dist, build, .git, binary files, images, lock fil
 
 ## Settings
 
-Forge has a dedicated settings page, separate from VS Code's native settings.
+nyrve has a dedicated settings page, separate from VS Code's native settings.
 
 ### Access
 
-- Menu: Forge > Settings (macOS) / File > Forge Settings (Windows/Linux)
-- Command palette: `Forge: Open Settings`
+- Menu: nyrve > Settings (macOS) / File > nyrve Settings (Windows/Linux)
+- Command palette: `nyrve: Open Settings`
 - Agent Panel: gear icon in the header
 
 ### Sections
@@ -802,14 +802,14 @@ Forge has a dedicated settings page, separate from VS Code's native settings.
 
 **Privacy**: Telemetry (off by default), cloud sync (off by default), local data deletion.
 
-**Keybinds**: Table of all Forge shortcuts with inline rebinding.
+**Keybinds**: Table of all nyrve shortcuts with inline rebinding.
 
 **Advanced**: Context token budget, always-include context, allowed shell commands, forbidden agent actions, log level.
 
 ### Storage
 
-Global settings: `~/.forge/settings.json`
-Per-project overrides: `.forge/config.json`
+Global settings: `~/.nyrve/settings.json`
+Per-project overrides: `.nyrve/config.json`
 
 Per-project settings take precedence. Changes take effect immediately without restart.
 
@@ -817,7 +817,7 @@ Per-project settings take precedence. Changes take effect immediately without re
 
 ## Project Files
 
-Forge stores project-specific data in `.forge/` at your workspace root.
+nyrve stores project-specific data in `.nyrve/` at your workspace root.
 
 | File | Purpose | Commit? |
 |------|---------|---------|
@@ -836,11 +836,11 @@ Forge stores project-specific data in `.forge/` at your workspace root.
 Add this to your `.gitignore`:
 
 ```
-.forge/*
-!.forge/team-knowledge.md
-!.forge/mentions.json
-!.forge/pr-template.md
-!.forge/config.json
+.nyrve/*
+!.nyrve/team-knowledge.md
+!.nyrve/mentions.json
+!.nyrve/pr-template.md
+!.nyrve/config.json
 ```
 
 ---
@@ -867,7 +867,7 @@ Add this to your `.gitignore`:
 | Next completion alternative | Alt+] | Alt+] |
 | Previous completion alternative | Alt+[ | Alt+[ |
 
-All shortcuts are rebindable in Forge Settings > Keybinds.
+All shortcuts are rebindable in nyrve Settings > Keybinds.
 
 ---
 
@@ -876,20 +876,20 @@ All shortcuts are rebindable in Forge Settings > Keybinds.
 ### Agent not responding
 
 1. Check the status bar for connection status
-2. If red/amber: go to Forge Settings > Account and test your API key
-3. If "Rate limited": wait 30 seconds, Forge retries automatically
-4. Check your daily token budget hasn't been reached (Forge Settings > Account > Usage)
+2. If red/amber: go to nyrve Settings > Account and test your API key
+3. If "Rate limited": wait 30 seconds, nyrve retries automatically
+4. Check your daily token budget hasn't been reached (nyrve Settings > Account > Usage)
 
 ### Verification not running
 
-1. Check Forge Settings > Agent > Verification is enabled
+1. Check nyrve Settings > Agent > Verification is enabled
 2. Click "Detect Test Framework" in verification settings to see if your runner is detected
 3. If not detected, manually set the test command in the override field
 4. Check that your tests actually run from the terminal with the detected command
 
 ### Slow completions
 
-1. Check latency in Forge Settings > Agent > Completions > Stats
+1. Check latency in nyrve Settings > Agent > Completions > Stats
 2. If p95 > 500ms: your network latency to Anthropic may be high
 3. Reduce the trigger delay to compensate, or increase the cache TTL
 4. Ensure only Haiku is selected for completions (not Sonnet/Opus)
@@ -897,27 +897,27 @@ All shortcuts are rebindable in Forge Settings > Keybinds.
 ### Index not building
 
 1. Check the status bar for indexing progress
-2. If stuck: run `Forge: Rebuild Codebase Index` from the command palette
-3. Check `.forgeignore` isn't excluding too many files
-4. For very large projects (50K+ files), increase `forge.indexer.maxProjectFiles`
+2. If stuck: run `nyrve: Rebuild Codebase Index` from the command palette
+3. Check `.nyrveignore` isn't excluding too many files
+4. For very large projects (50K+ files), increase `nyrve.indexer.maxProjectFiles`
 
 ### DNA scan incomplete
 
-1. Run `Forge: Scan Project DNA` from the command palette
+1. Run `nyrve: Scan Project DNA` from the command palette
 2. Check Memory Browser > Project DNA tab for scan errors
 3. Pattern detection requires a valid API key (uses Haiku)
 4. Git history scan requires a git repository with commit history
 
 ### Memory not capturing decisions
 
-1. Check Forge Settings > Features > Memory > "Auto-extract decisions" is on
+1. Check nyrve Settings > Features > Memory > "Auto-extract decisions" is on
 2. Extraction runs after conversations end or go idle for 5 minutes
 3. Very short conversations (under 5 messages) may not contain extractable decisions
 4. Check Memory Browser > Decisions tab for recent entries
 
 ### Extensions not working
 
-Forge is compatible with all VS Code extensions. If an extension doesn't work:
-1. Check if it depends on GitHub Copilot (which is disabled in Forge)
+nyrve is compatible with all VS Code extensions. If an extension doesn't work:
+1. Check if it depends on GitHub Copilot (which is disabled in nyrve)
 2. Try disabling and re-enabling the extension
 3. Check the extension's output channel for errors
